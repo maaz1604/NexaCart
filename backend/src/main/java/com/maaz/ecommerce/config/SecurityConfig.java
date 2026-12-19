@@ -42,7 +42,7 @@ public class SecurityConfig {
                                 "/error"
                         ).permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/products/**")
+                        .requestMatchers(HttpMethod.GET, "/health", "/products/**")
                         .permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/products/**")

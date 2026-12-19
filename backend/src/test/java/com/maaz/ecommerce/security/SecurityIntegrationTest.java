@@ -1,6 +1,7 @@
 package com.maaz.ecommerce.security;
 
 import com.maaz.ecommerce.config.SecurityConfig;
+import com.maaz.ecommerce.controller.HealthController;
 import com.maaz.ecommerce.controller.OrderController;
 import com.maaz.ecommerce.controller.ProductController;
 import com.maaz.ecommerce.model.Role;
@@ -22,6 +23,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest({
+        HealthController.class,
         ProductController.class,
         OrderController.class
 })
@@ -34,6 +36,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "jwt.secret=nexacart-test-secret-key-2026-this-is-long-enough"
 )
 class SecurityIntegrationTest {
+
+    @Test
+    void healthCheckAllowsAnonymousRequests() throws Exception {
+        mockMvc.perform(get("/health")).andExpect(status().isOk());
+    }
 
     @Autowired
     private MockMvc mockMvc;
